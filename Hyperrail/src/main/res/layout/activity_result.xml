@@ -11,7 +11,7 @@
     android:layout_height="match_parent"
     android:gravity="top"
     android:orientation="vertical"
-    tools:context="be.hyperrail.android.activities.searchresult.LiveboardActivity">
+    android:fitsSystemWindows="true">
 
     <include layout="@layout/toolbar_default" />
 

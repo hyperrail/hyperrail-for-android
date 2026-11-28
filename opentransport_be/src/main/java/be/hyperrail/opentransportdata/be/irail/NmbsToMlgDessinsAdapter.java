@@ -66,6 +66,7 @@ public class NmbsToMlgDessinsAdapter {
                     // Just handle all known M6 variants
                     case "BYU":
                         // BU + Y // With a little conductor room?
+                    case "BDH":
                     case "BU":
                         // 140/133 2nd class
                         newSubType = "B";
@@ -80,6 +81,7 @@ public class NmbsToMlgDessinsAdapter {
                         newSubType = "AB";
                         break;
                     case "BDXH":
+                    case "BXH":
                     case "BMX":
                         newSubType = "BDX";
                         break;
