@@ -7,8 +7,7 @@
 apply plugin: 'com.android.library'
 
 android {
-    compileSdkVersion 36
-    buildToolsVersion '30.0.3'
+    compileSdkVersion 37
     defaultConfig {
         minSdkVersion 23
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -16,7 +15,7 @@ android {
     }
     buildTypes {
         release {
-            minifyEnabled true
+            minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
         debug {
@@ -30,7 +29,7 @@ android {
     }
     lint {
         abortOnError false
-        targetSdk 36
+        targetSdk 37
     }
     namespace 'be.hyperrail.opentransportdata'
 }

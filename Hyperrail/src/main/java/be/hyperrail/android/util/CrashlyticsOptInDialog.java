@@ -8,80 +8,34 @@ package be.hyperrail.android.util;
 
 import android.app.AlertDialog;
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.preference.PreferenceManager;
 
-import org.joda.time.DateTime;
-
 import be.hyperrail.android.R;
-import be.hyperrail.android.logging.HyperRailLog;
 
-public class CrashlyticsOptInDialog {
+public final class CrashlyticsOptInDialog {
+    public static final String PREF_REPLIED = "crashreporting_optin_replied";
+    public static final String PREF_ENABLED = "pref_crashlytics_enabled";
 
-    private static final String PREFERENCES_KEY_OPTIN_REPLIED = "crashreporting_optin_replied";
-    private static final String PREFERENCES_CRASHLYTICS_ENABLED = "pref_crashlytics_enabled";
-
-    private static final HyperRailLog log = HyperRailLog.getLogger(CrashlyticsOptInDialog.class);
-    private static SharedPreferences sharedPreferences;
-    private static boolean hasOptedInOrOut;
-
-    private CrashlyticsOptInDialog() {
-        // No public constructor
-    }
-
-    public static void init(Context context) {
-        sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context);
-        hasOptedInOrOut = sharedPreferences.getBoolean(PREFERENCES_KEY_OPTIN_REPLIED, false);
-    }
-
+    private CrashlyticsOptInDialog() {}
 
     public static void showDialogOnce(Context context) {
-        if (!hasOptedInOrOut){
-            showOptInDialog(context);
+        if (PreferenceManager.getDefaultSharedPreferences(context).getBoolean(PREF_REPLIED, false)) {
+            return;
         }
+        new AlertDialog.Builder(context)
+                .setTitle(R.string.crashlytics_dialog_title)
+                .setMessage(R.string.crashlytics_dialog_message)
+                .setPositiveButton(R.string.crashlytics_dialog_button_enable,
+                        (dialog, which) -> setChoice(context, true))
+                .setNegativeButton(R.string.crashlytics_dialog_button_disable,
+                        (dialog, which) -> setChoice(context, false))
+                .show();
     }
 
-    private static void showOptInDialog(final Context context) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(context);
-
-        int titleId = R.string.crashlytics_dialog_title;
-        int messageId = R.string.crashlytics_dialog_message;
-        int disableButtonText = R.string.crashlytics_dialog_button_disable;
-        int enableButtonText = R.string.crashlytics_dialog_button_enable;
-        builder.setTitle(titleId);
-        builder.setMessage(messageId);
-        setDialogButtonActions(builder, enableButtonText, disableButtonText);
-        builder.show();
+    public static void setChoice(Context context, boolean enabled) {
+        PreferenceManager.getDefaultSharedPreferences(context).edit()
+                .putBoolean(PREF_REPLIED, true)
+                .putBoolean(PREF_ENABLED, enabled)
+                .apply();
     }
-
-    private static void setDialogButtonActions(AlertDialog.Builder builder, int enableButtonText, int disableButtonText) {
-        builder.setPositiveButton(enableButtonText, (dialog, which) -> {
-            optIn();
-            setOptedInOrOut();
-        });
-        builder.setNegativeButton(disableButtonText, (dialog, which) -> {
-            optOut();
-            setOptedInOrOut();
-        });
-    }
-
-    private static void optIn() {
-        log.info("Storing opt-in from crashlytics");
-        setPreference(PREFERENCES_CRASHLYTICS_ENABLED, true);
-    }
-    private static void optOut() {
-        log.info("Storing opt-out from crashlytics");
-        setPreference(PREFERENCES_CRASHLYTICS_ENABLED, false);
-    }
-
-    private static void setOptedInOrOut() {
-        setPreference(PREFERENCES_KEY_OPTIN_REPLIED, true);
-    }
-
-    private static void setPreference(String preference, boolean value) {
-        if (sharedPreferences != null) {
-            sharedPreferences.edit().putBoolean(preference, value).apply();
-        }
-    }
-
 }

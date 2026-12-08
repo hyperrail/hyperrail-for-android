@@ -245,7 +245,11 @@ public class LiveboardFragment extends RecyclerViewFragment<Liveboard> implement
 
     @Override
     public void onRecyclerItemClick(RecyclerView.Adapter sender, VehicleStop object) {
-        Intent i = VehicleActivity.createIntent(getActivity(), new VehicleRequest(object.getVehicle().getId(), object.getDepartureTime()));
+        DateTime time = object.getDepartureTime();
+        if (time == null) {
+            time = object.getArrivalTime();
+        }
+        Intent i = VehicleActivity.createIntent(getActivity(), new VehicleRequest(object.getVehicle().getId(), time));
         startActivity(i);
     }
 

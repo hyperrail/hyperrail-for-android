@@ -167,6 +167,8 @@ public class RouteCardAdapter extends InfiniteScrollingAdapter<Route> {
             }
             return false;
         });
+        holder.itemView.findViewById(R.id.cardview_collapsed)
+                .setOnLongClickListener(v -> holder.itemView.performLongClick());
     }
 
     @Override

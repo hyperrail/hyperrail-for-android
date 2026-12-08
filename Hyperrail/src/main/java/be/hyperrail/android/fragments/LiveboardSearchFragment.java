@@ -301,14 +301,17 @@ public class LiveboardSearchFragment extends Fragment implements OnRecyclerItemC
      */
     private void getLastLocation() {
         final SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(this.getActivity());
-        if (preferences.contains(PREF_ENABLE_NEARBY_STATIONS) && !preferences.getBoolean(PREF_ENABLE_NEARBY_STATIONS, true)) {
-            // Don't use this feature if it's disabled in settings
+        if (!preferences.getBoolean(PREF_ENABLE_NEARBY_STATIONS, false)) {
+            mLastLocation = null;
+            loadStations(vStationSearchField.getText().toString());
             return;
         }
 
         // Here, thisActivity is the current activity
         if (ContextCompat.checkSelfPermission(getActivity(), Manifest.permission.ACCESS_COARSE_LOCATION)
-                != PackageManager.PERMISSION_GRANTED || !preferences.contains(PREF_ENABLE_NEARBY_STATIONS)) {
+                != PackageManager.PERMISSION_GRANTED) {
+            mLastLocation = null;
+            loadStations(vStationSearchField.getText().toString());
 
             if (permissionExplanationDialog != null && permissionExplanationDialog.isShowing()) {
                 // We're already showing an instance
@@ -336,7 +339,8 @@ public class LiveboardSearchFragment extends Fragment implements OnRecyclerItemC
         } else {
             mFusedLocationClient.getLastLocation()
                     .addOnSuccessListener(location -> {
-                        if (location != null) {
+                        if (getView() != null && isVisible() && vStationSearchField != null && location != null
+                                && preferences.getBoolean(PREF_ENABLE_NEARBY_STATIONS, false)) {
                             mLastLocation = location;
                             // Load the stations again. Location will be considered as it is available in a field.
                             loadStations(vStationSearchField.getText().toString());
@@ -357,8 +361,7 @@ public class LiveboardSearchFragment extends Fragment implements OnRecyclerItemC
                 getLastLocation();
 
             } else {
-                PreferenceManager.getDefaultSharedPreferences(this.getActivity()).edit().putBoolean(PREF_ENABLE_NEARBY_STATIONS, true).apply();
-                // Don't use this feature if we don't have permission
+                PreferenceManager.getDefaultSharedPreferences(this.getActivity()).edit().putBoolean(PREF_ENABLE_NEARBY_STATIONS, false).apply();
 
             }
         }

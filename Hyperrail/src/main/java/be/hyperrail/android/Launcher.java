@@ -12,45 +12,52 @@
 
 package be.hyperrail.android;
 
+import android.content.SharedPreferences;
 import android.preference.PreferenceManager;
 
+import com.google.firebase.FirebaseApp;
 import com.google.firebase.crashlytics.FirebaseCrashlytics;
 
-import be.hyperrail.android.logging.HyperRailConsoleLogWriter;
 import be.hyperrail.android.logging.HyperRailCrashlyticsLogWriter;
 import be.hyperrail.android.logging.HyperRailLog;
-import be.hyperrail.android.logging.HyperRailLogWriter;
 import be.hyperrail.android.util.CrashlyticsOptInDialog;
 import be.hyperrail.android.util.ReviewDialog;
 import be.hyperrail.opentransportdata.OpenTransportApi;
 import be.hyperrail.opentransportdata.be.IrailDataProvider;
 
-/**
- * The application base class
- */
 public class Launcher extends android.app.Application {
-
-    public void onCreate() {
-        // Crashlytics abstraction layer
-        HyperRailLogWriter logger;
-        boolean enableCrashlytics = BuildConfig.DEBUG
-                                    || PreferenceManager.getDefaultSharedPreferences(this).getBoolean("pref_crashlytics_enabled", true);
-        if (enableCrashlytics) {
-            logger = new HyperRailConsoleLogWriter();
-            HyperRailLog.initLogWriter(logger);
-            FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(true);
-            HyperRailLog.getLogger(Launcher.class).info("Crashlytics enabled");
-        } else {
-            logger = new HyperRailCrashlyticsLogWriter();
-            HyperRailLog.initLogWriter(logger);
-            HyperRailLog.getLogger(Launcher.class).info("Crashlytics disabled");
+    private final HyperRailCrashlyticsLogWriter logger = new HyperRailCrashlyticsLogWriter();
+    private final SharedPreferences.OnSharedPreferenceChangeListener reportingListener = (preferences, key) -> {
+        if (CrashlyticsOptInDialog.PREF_ENABLED.equals(key)
+                || CrashlyticsOptInDialog.PREF_REPLIED.equals(key)) {
+            updateCrashReporting(preferences);
         }
+    };
+    private FirebaseCrashlytics crashlytics;
 
-        // Setup the factory as soon as the app is created.
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(this);
+        if (!preferences.getBoolean(CrashlyticsOptInDialog.PREF_REPLIED, false)) {
+            preferences.edit().putBoolean(CrashlyticsOptInDialog.PREF_ENABLED, false).apply();
+        }
+        preferences.registerOnSharedPreferenceChangeListener(reportingListener);
+        updateCrashReporting(preferences);
+        HyperRailLog.initLogWriter(logger);
         OpenTransportApi.init(getApplicationContext(), new IrailDataProvider(), logger);
         ReviewDialog.init(this);
-        CrashlyticsOptInDialog.init(this);
-        super.onCreate();
     }
 
+    private void updateCrashReporting(SharedPreferences preferences) {
+        boolean enabled = preferences.getBoolean(CrashlyticsOptInDialog.PREF_REPLIED, false)
+                && preferences.getBoolean(CrashlyticsOptInDialog.PREF_ENABLED, false);
+        if (enabled && crashlytics == null && FirebaseApp.initializeApp(this) != null) {
+            crashlytics = FirebaseCrashlytics.getInstance();
+        }
+        logger.setCrashlytics(enabled ? crashlytics : null);
+        if (crashlytics != null) {
+            crashlytics.setCrashlyticsCollectionEnabled(enabled);
+        }
+    }
 }

@@ -27,6 +27,8 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.preference.PreferenceFragmentCompat;
 
 import be.hyperrail.android.R;
+import be.hyperrail.android.util.ActivityInsets;
+import be.hyperrail.android.util.CrashlyticsOptInDialog;
 
 public class SettingsActivity extends AppCompatActivity {
 
@@ -35,6 +37,7 @@ public class SettingsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.activity_preferences);
+        ActivityInsets.apply(this);
         Toolbar toolbar = findViewById(R.id.toolbar);
 
         setSupportActionBar(toolbar);
@@ -56,6 +59,10 @@ public class SettingsActivity extends AppCompatActivity {
         public void onCreatePreferences(@Nullable Bundle savedInstanceState, @Nullable String rootKey) {
             // Load the preferences from an XML resource
             setPreferencesFromResource(R.xml.pref_general, rootKey);
+            findPreference(CrashlyticsOptInDialog.PREF_ENABLED).setOnPreferenceChangeListener((preference, value) -> {
+                CrashlyticsOptInDialog.setChoice(requireContext(), (Boolean) value);
+                return true;
+            });
         }
     }
 

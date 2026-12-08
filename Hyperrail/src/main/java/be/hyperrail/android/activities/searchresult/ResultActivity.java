@@ -40,6 +40,7 @@ import java.io.Serializable;
 import java.util.Locale;
 
 import be.hyperrail.android.R;
+import be.hyperrail.android.util.ActivityInsets;
 import be.hyperrail.android.persistence.PersistentQueryProvider;
 import be.hyperrail.android.util.DateTimePicker;
 import be.hyperrail.android.util.NetworkStateChangeReceiver;
@@ -77,6 +78,7 @@ public abstract class ResultActivity extends AppCompatActivity implements OnDate
 
         // Get the layout & set the root
         setContentView(getLayout());
+        ActivityInsets.apply(this);
         vLayoutRoot = findViewById(R.id.activity);
 
         // Get and set the toolbar

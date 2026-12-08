@@ -23,6 +23,7 @@ import androidx.appcompat.widget.Toolbar;
 import android.widget.RemoteViews;
 
 import be.hyperrail.android.R;
+import be.hyperrail.android.util.ActivityInsets;
 import be.hyperrail.android.adapter.OnRecyclerItemClickListener;
 import be.hyperrail.android.fragments.LiveboardSearchFragment;
 import be.hyperrail.android.persistence.Suggestion;
@@ -39,6 +40,7 @@ public class NextDeparturesWidgetConfiguration extends AppCompatActivity impleme
         setResult(RESULT_CANCELED);
 
         setContentView(R.layout.activity_station_picker);
+        ActivityInsets.apply(this);
 
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);

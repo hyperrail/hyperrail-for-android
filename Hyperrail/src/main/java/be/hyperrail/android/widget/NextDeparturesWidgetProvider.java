@@ -25,12 +25,9 @@ import be.hyperrail.opentransportdata.common.models.StopLocation;
 
 import static android.appwidget.AppWidgetManager.EXTRA_APPWIDGET_ID;
 
-import java.util.Objects;
 
 public class NextDeparturesWidgetProvider extends AppWidgetProvider {
     private static final HyperRailLog log = HyperRailLog.getLogger(NextDeparturesWidgetProvider.class);
-    private static final String INTENT_EXTRA_STATION_ID = "stationId";
-    private static final String INTENT_ACTION_LAUNCH_LIVEBOARD_VIEW = "launchLiveboardView";
     private SharedPreferences prefs;
 
     public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
@@ -97,18 +94,17 @@ public class NextDeparturesWidgetProvider extends AppWidgetProvider {
         // This adapter connects to a RemoteViewsService  through the specified intent.
         remoteViews.setRemoteAdapter(android.R.id.list, serviceIntent);
         remoteViews.setEmptyView(android.R.id.list, R.id.placeholder_no_data);
-        remoteViews.setOnClickPendingIntent(R.id.binder, createOnClickIntent(context, station));
+        Intent boardIntent = LiveboardActivity.createShortcutIntent(context, station.getHafasId());
+        boardIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        remoteViews.setOnClickPendingIntent(R.id.binder, PendingIntent.getActivity(
+                context, appWidgetId, boardIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+        remoteViews.setPendingIntentTemplate(android.R.id.list, PendingIntent.getActivity(
+                context, appWidgetId, boardIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_MUTABLE));
 
         // Tell the AppWidgetManager to perform an update on the current app widget
         appWidgetManager.notifyAppWidgetViewDataChanged(appWidgetId, android.R.id.list);
         appWidgetManager.updateAppWidget(appWidgetId, remoteViews);
-    }
-
-    private PendingIntent createOnClickIntent(Context context, StopLocation station) {
-        Intent onClickIntent = new Intent(context, NextDeparturesWidgetProvider.class);
-        onClickIntent.setAction(INTENT_ACTION_LAUNCH_LIVEBOARD_VIEW);
-        onClickIntent.putExtra(INTENT_EXTRA_STATION_ID, station);
-        return PendingIntent.getActivity(context, 0, onClickIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
     private void setErrorLayout(Context context, AppWidgetManager appWidgetManager, int appWidgetId) {
@@ -134,14 +130,4 @@ public class NextDeparturesWidgetProvider extends AppWidgetProvider {
         // Enter relevant functionality for when the last widget is disabled
     }
 
-    @Override
-    public void onReceive(Context context, Intent intent) {
-        super.onReceive(context, intent);
-        if (Objects.equals(intent.getAction(), INTENT_ACTION_LAUNCH_LIVEBOARD_VIEW)) {
-            String stationId = intent.getStringExtra(INTENT_EXTRA_STATION_ID);
-            Intent liveboardLaunchIntent = LiveboardActivity.createShortcutIntent(context, stationId);
-            liveboardLaunchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            context.startActivity(liveboardLaunchIntent);
-        }
-    }
 }

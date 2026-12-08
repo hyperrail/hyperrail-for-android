@@ -22,6 +22,7 @@ import androidx.fragment.app.FragmentPagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 
 import com.google.android.material.snackbar.Snackbar;
+import com.google.android.material.tabs.TabLayout;
 
 import org.joda.time.DateTime;
 
@@ -108,6 +109,7 @@ public class LiveboardActivity extends ResultActivity {
                 getSupportFragmentManager());
         ViewPager viewPager = findViewById(id.pager);
         viewPager.setAdapter(departuresArrivalsAdapter);
+        ((TabLayout) findViewById(id.board_tabs)).setupWithViewPager(viewPager);
 
 
         if (getSupportActionBar() != null) {

@@ -36,6 +36,7 @@ import com.google.android.gms.maps.model.MarkerOptions;
 import org.joda.time.LocalTime;
 
 import be.hyperrail.android.R;
+import be.hyperrail.android.util.ActivityInsets;
 import be.hyperrail.android.activities.searchresult.LiveboardActivity;
 import be.hyperrail.opentransportdata.OpenTransportApi;
 import be.hyperrail.opentransportdata.common.contracts.QueryTimeDefinition;
@@ -58,6 +59,7 @@ public class StationActivity extends AppCompatActivity implements OnMapReadyCall
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_station);
+        ActivityInsets.apply(this);
 
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
@@ -154,7 +156,8 @@ public class StationActivity extends AppCompatActivity implements OnMapReadyCall
         map.setMaxZoomPreference(18);
         map.setLatLngBoundsForCameraTarget(new LatLngBounds(stationLocation, stationLocation));
         if (ActivityCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
-            map.setMyLocationEnabled(true);
+            map.setMyLocationEnabled(android.preference.PreferenceManager.getDefaultSharedPreferences(this)
+                    .getBoolean("stations_enable_nearby", false));
         }
     }
 }

@@ -40,6 +40,7 @@ import com.squareup.picasso.Picasso;
 
 import be.hyperrail.android.BuildConfig;
 import be.hyperrail.android.R;
+import be.hyperrail.android.util.ActivityInsets;
 import be.hyperrail.android.logging.HyperRailLog;
 import be.hyperrail.opentransportdata.OpenTransportApi;
 
@@ -54,6 +55,7 @@ public class FirstLaunchGuide extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_first_launch_guide);
+        ActivityInsets.apply(this);
 
         // Create the adapter that will return a fragment for each of the three
         // primary sections of the activity.

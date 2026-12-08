@@ -51,7 +51,7 @@ import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.GravityCompat;
 import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+import androidx.activity.OnBackPressedCallback;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
 import androidx.preference.PreferenceManager;
@@ -59,6 +59,7 @@ import androidx.preference.PreferenceManager;
 import com.google.android.material.navigation.NavigationView;
 
 import be.hyperrail.android.R;
+import be.hyperrail.android.util.ActivityInsets;
 import be.hyperrail.android.fragments.FeedbackFragment;
 import be.hyperrail.android.fragments.LiveboardSearchFragment;
 import be.hyperrail.android.fragments.RouteSearchFragment;
@@ -81,7 +82,6 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     private static final int VIEW_TYPE_TRAIN = 20;
     private DrawerLayout mDrawerLayout;
     private ActionBarDrawerToggle mDrawerToggle;
-    private Fragment mCurrentFragment;
     private int mCurrentView;
     private boolean mDualPane = false;
     private View vLayoutRoot;
@@ -125,6 +125,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        ActivityInsets.apply(this);
         vLayoutRoot = findViewById(R.id.activity);
 
         PreferenceManager.setDefaultValues(this, R.xml.pref_general, false);
@@ -138,6 +139,25 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
             mDrawerLayout = findViewById(R.id.drawer);
 
             configureDrawer(toolbar);
+
+            OnBackPressedCallback closeDrawer = new OnBackPressedCallback(false) {
+                @Override
+                public void handleOnBackPressed() {
+                    mDrawerLayout.closeDrawer(GravityCompat.START);
+                }
+            };
+            getOnBackPressedDispatcher().addCallback(this, closeDrawer);
+            mDrawerLayout.addDrawerListener(new DrawerLayout.SimpleDrawerListener() {
+                @Override
+                public void onDrawerOpened(@NonNull View drawerView) {
+                    closeDrawer.setEnabled(true);
+                }
+
+                @Override
+                public void onDrawerClosed(@NonNull View drawerView) {
+                    closeDrawer.setEnabled(false);
+                }
+            });
 
             if (getSupportActionBar() != null) {
                 getSupportActionBar().setDisplayHomeAsUpEnabled(true);
@@ -302,7 +322,6 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         if (args != null) {
             frg.setArguments(args);
         }
-        mCurrentFragment = frg;
         mCurrentView = i;
 
         MainActivity.this.getSupportFragmentManager().beginTransaction().replace(
@@ -311,17 +330,6 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
 
         // Close drawer before loading next fragment
         mDrawerLayout.closeDrawer(GravityCompat.START);
-    }
-
-    @Override
-    public void onBackPressed() {
-        if (mCurrentFragment != null && mCurrentFragment.getChildFragmentManager().getBackStackEntryCount() > 0) {
-            mCurrentFragment.getChildFragmentManager().popBackStack();
-        } else if (getFragmentManager().getBackStackEntryCount() > 0) {
-            getFragmentManager().popBackStack();
-        } else {
-            super.onBackPressed();
-        }
     }
 
     /**

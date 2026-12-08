@@ -2,6 +2,14 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     >
+    <Preference
+        android:key="privacy_policy"
+        android:title="@string/privacy_policy"
+        app:iconSpaceReserved="false">
+        <intent android:action="android.intent.action.VIEW"
+            android:data="https://hyperrail.be/privacy.html" />
+    </Preference>
+
     <PreferenceCategory
         android:key="pref_cat_general"
         android:title="@string/pref_header_general"
@@ -31,7 +39,7 @@
         <SwitchPreference
             android:defaultValue="false"
             android:key="pref_crashlytics_enabled"
-            android:summary="@string/pref_description_crashlytics"
+            android:summary="@string/crashlytics_dialog_message"
             android:title="@string/pref_title_crashlytics"
             app:iconSpaceReserved="false"/>
 
@@ -60,7 +68,7 @@
             app:iconSpaceReserved="false"/>
 
         <SwitchPreference
-            android:defaultValue="true"
+            android:defaultValue="false"
             android:key="stations_enable_nearby"
             android:title="@string/show_nearby_stations"
             app:iconSpaceReserved="false"/>

@@ -9,7 +9,7 @@
     <string name="title_feedback">Feedback</string>
     <string name="title_activity_first_launch_guide">A short tour</string>
 
-    <string name="permission_description_location_description">The app can show which stations are nearby if you provide your coarse location. Your location is never sent over the internet. You can change this in settings. Do you want to enable this functionality now?</string>
+    <string name="permission_description_location_description">HyperRail uses your approximate location on this device to sort nearby stations. Station search also works without location access. Enable nearby stations?</string>
     <string name="permission_description_location_title">Locating nearby stations</string>
 
     <string name="action_share">Share this search</string>
@@ -152,7 +152,7 @@
     <string name="rate_dialog_button_no_thanks">No, thanks</string>
 
     <string name="crashlytics_dialog_title">Enable crash reporting</string>
-    <string name="crashlytics_dialog_message">In order to fix potential issues with the app, anonymous crash reports can be uploaded. This allows for quicker fixes in case something goes wrong. Do you want to enable this feature?</string>
+    <string name="crashlytics_dialog_message">If enabled, HyperRail sends crash reports, device details, and an installation identifier to Firebase to help fix problems. You can turn reporting off in Settings.</string>
     <string name="crashlytics_dialog_button_enable">Enable</string>
     <string name="crashlytics_dialog_button_disable">Keep disabled</string>
 
@@ -170,4 +170,5 @@
         <item quantity="other">Ride along for %1d stops</item>
     </plurals>
     <string name="pref_mlgtraffic">Train images by MLGTraffic</string>
+    <string name="privacy_policy">Privacy Policy</string>
 </resources>

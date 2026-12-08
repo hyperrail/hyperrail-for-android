@@ -13,7 +13,7 @@ import android.widget.TextView;
 import androidx.collection.ArraySet;
 import androidx.fragment.app.FragmentActivity;
 
-import com.google.firebase.crashlytics.FirebaseCrashlytics;
+import be.hyperrail.android.logging.HyperRailLog;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -98,7 +98,7 @@ public class MultilangAutocompleteAdapter implements Filterable, ListAdapter {
 
     private void updateVisibleStops(List<StopLocation> stops) {
         if (stops == null) {
-            FirebaseCrashlytics.getInstance().recordException(new IllegalArgumentException("Tried to set null in MultilangAutocompleteAdapter!"));
+            HyperRailLog.getLogger(MultilangAutocompleteAdapter.class).logException(new IllegalArgumentException("Tried to set null in MultilangAutocompleteAdapter!"));
             stops = new ArrayList<>(); // Never allow setting null, even when there are issues with the autocomplete
         }
         this.visibleStops = stops;

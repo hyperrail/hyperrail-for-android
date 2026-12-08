@@ -161,10 +161,6 @@ public class RouteListItemLayout extends LinearLayout implements RecyclerViewIte
             }
         });
 
-        vHeaderContainer.setOnLongClickListener(v -> {
-            // still handle this in the parent
-            return false;
-        });
     }
 
     private void bindAlerts(Route route) {

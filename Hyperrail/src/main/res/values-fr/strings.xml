@@ -12,7 +12,7 @@
     <string name="title_route">Trajet</string>
     <string name="title_feedback">Feedback</string>
     <string name="title_activity_first_launch_guide">Un petit tour</string>
-    <string name="permission_description_location_description">L\'app peut afficher quelles gares se trouvent à proximité si vous indiquez votre position approximative. Votre position n\'est jamais transmise sur internet. Vous pouvez changer cela dans les paramètres. Voulez-vous activer cette fonctionnalité maintenant ?</string>
+    <string name="permission_description_location_description">HyperRail utilise votre position approximative sur cet appareil pour classer les gares proches. La recherche de gares fonctionne aussi sans acc?s ? la localisation. Activer les gares proches ?</string>
     <string name="permission_description_location_title">Localisation des gares à proximité</string>
     <string name="action_share">Partager cette recherche</string>
     <string name="action_time">Modifier l\'heure</string>
@@ -149,10 +149,10 @@
     </plurals>
     <string name="status_departure_cancelled">Départ annulé</string>
     <string name="time_yesterday">hier</string>
-    <string name="pref_description_crashlytics">Lorsque l\'application plante ou rencontre des problèmes, un rapport anonyme est créé via Crashlytics</string>
     <string name="pref_title_crashlytics">Activer le rapport d\'incident</string>
-    <string name="crashlytics_dialog_message">Afin de résoudre les problèmes potentiels avec l\'application, des rapports de plantage anonymes peuvent être téléchargés. Cela permet des corrections plus rapides en cas de problème. Voulez-vous activer cette fonctionnalité ?</string>
+    <string name="crashlytics_dialog_message">Si vous activez cette option, HyperRail envoie ? Firebase des rapports de plantage, des informations sur votre appareil et un identifiant d?installation. Vous pouvez d?sactiver les rapports dans les param?tres.</string>
     <string name="crashlytics_dialog_title">Activer le rapport d\'incident</string>
     <string name="crashlytics_dialog_button_enable">Activer</string>
     <string name="crashlytics_dialog_button_disable">Maintenir désactivé</string>
+    <string name="privacy_policy">Politique de confidentialit?</string>
 </resources>

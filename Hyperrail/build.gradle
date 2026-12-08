@@ -12,11 +12,11 @@ def VERSION_CODE = 64
 def VERSION_NAME = '1.5.0'
 
 android {
+    compileSdk 37
     defaultConfig {
         applicationId "be.hyperrail.android"
         minSdkVersion 23
-        targetSdkVersion 36
-        compileSdk 36
+        targetSdkVersion 37
         versionCode VERSION_CODE
         versionName VERSION_NAME
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -71,6 +71,9 @@ dependencies {
     testImplementation 'org.json:json:20251224'
     testImplementation 'org.mockito:mockito-core:5.21.0'
     // org.json is included with Android, but Android.jar can not be used from unit tests
+    androidTestImplementation 'androidx.test:core:1.5.0'
+    androidTestImplementation 'androidx.test:runner:1.5.0'
+    androidTestImplementation 'androidx.test:monitor:1.6.1'
     androidTestImplementation 'androidx.test.espresso:espresso-contrib:3.4.0', {
         exclude group: 'com.android.support', module: 'support-annotations'
         exclude group: 'com.android.support', module: 'support-v4'

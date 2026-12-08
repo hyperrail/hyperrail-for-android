@@ -252,7 +252,8 @@ public class VehicleFragment extends RecyclerViewFragment<VehicleJourney> implem
 
         if (ActivityCompat.checkSelfPermission(getActivity(), android.Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
                 ActivityCompat.checkSelfPermission(getActivity(), android.Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
-            map.setMyLocationEnabled(true);
+            map.setMyLocationEnabled(PreferenceManager.getDefaultSharedPreferences(requireContext())
+                    .getBoolean("stations_enable_nearby", false));
         }
     }
 

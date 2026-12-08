@@ -6,7 +6,6 @@
 
 package be.hyperrail.android.widget;
 
-import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.drawable.BitmapDrawable;
@@ -22,7 +21,6 @@ import org.joda.time.format.DateTimeFormat;
 import org.joda.time.format.DateTimeFormatter;
 
 import be.hyperrail.android.R;
-import be.hyperrail.android.activities.searchresult.LiveboardActivity;
 import be.hyperrail.android.logging.HyperRailLog;
 import be.hyperrail.opentransportdata.OpenTransportApi;
 import be.hyperrail.opentransportdata.common.contracts.QueryTimeDefinition;
@@ -114,14 +112,8 @@ class NextDeparturesRemoteViewsDataProvider implements RemoteViewsService.Remote
         // and set the text based on the position.
         RemoteViews rv = new RemoteViews(context.getPackageName(), R.layout.listview_liveboard_widget);
         VehicleStop stop = liveboard.getStops()[position];
-        Intent onClickIntent = LiveboardActivity.createIntent(context,
-                new LiveboardRequest(stop.getStopLocation(),
-                        QueryTimeDefinition.EQUAL_OR_LATER,
-                        LiveboardType.DEPARTURES,
-                        null));
-        PendingIntent pendingIntent = PendingIntent.getActivity(context, 0, onClickIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         bindTimeAndDelays(rv, stop);
-        rv.setOnClickPendingIntent(R.id.binder, pendingIntent);
+        rv.setOnClickFillInIntent(R.id.binder, new Intent());
         rv.setTextViewText(R.id.text_destination, stop.getHeadsign());
 
         rv.setTextViewText(R.id.text_train_number, stop.getVehicle().getNumber());

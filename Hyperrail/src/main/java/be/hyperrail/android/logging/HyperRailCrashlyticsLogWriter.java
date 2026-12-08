@@ -2,27 +2,22 @@ package be.hyperrail.android.logging;
 
 import com.google.firebase.crashlytics.FirebaseCrashlytics;
 
-import java.util.logging.Level;
+public class HyperRailCrashlyticsLogWriter extends HyperRailConsoleLogWriter {
+    private volatile FirebaseCrashlytics crashlytics;
 
-public class HyperRailCrashlyticsLogWriter extends HyperRailConsoleLogWriter implements HyperRailLogWriter {
+    public void setCrashlytics(FirebaseCrashlytics crashlytics) {
+        this.crashlytics = crashlytics;
+    }
 
     @Override
     public void logException(String tag, Throwable throwable) {
-        FirebaseCrashlytics.getInstance().recordException(throwable);
-    }
-
-    @Override
-    public void log(Level priority, String tag, String msg) {
-        FirebaseCrashlytics.getInstance().log("[" + priority.getName() + "] [" + tag + "] " + msg);
-    }
-
-    @Override
-    public void setDebugVariable(String tag, String key, String value) {
-        FirebaseCrashlytics.getInstance().setCustomKey(key, value);
-    }
-
-    @Override
-    public void setDebugVariable(String tag, String key, int value) {
-        FirebaseCrashlytics.getInstance().setCustomKey(key, value);
+        super.logException(tag, throwable);
+        FirebaseCrashlytics reporter = crashlytics;
+        if (reporter != null) {
+            // Exception messages, causes and custom log values can contain travel queries.
+            RuntimeException report = new RuntimeException(throwable.getClass().getName());
+            report.setStackTrace(throwable.getStackTrace());
+            reporter.recordException(report);
+        }
     }
 }
