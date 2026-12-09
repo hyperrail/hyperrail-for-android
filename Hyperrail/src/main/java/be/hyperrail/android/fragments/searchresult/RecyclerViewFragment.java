@@ -13,6 +13,7 @@
 package be.hyperrail.android.fragments.searchresult;
 
 
+import android.os.Build;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
 import android.view.View;
@@ -21,6 +22,8 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.DividerItemDecoration;
@@ -29,6 +32,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import be.hyperrail.android.R;
+import be.hyperrail.android.activities.searchresult.ResultActivity;
 import be.hyperrail.android.infiniteScrolling.InfiniteScrollingDataSource;
 import be.hyperrail.opentransportdata.be.irail.util.IrailHttpException;
 
@@ -78,6 +82,15 @@ public abstract class RecyclerViewFragment<T> extends Fragment implements Infini
 
         // Set-up recyclerview
         vRecyclerView = view.findViewById(R.id.recyclerview_primary);
+        if (Build.VERSION.SDK_INT >= 35 && requireActivity() instanceof ResultActivity) {
+            int bottomPadding = vRecyclerView.getPaddingBottom();
+            ViewCompat.setOnApplyWindowInsetsListener(vRecyclerView, (list, insets) -> {
+                int bottomInset = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom;
+                list.setPadding(list.getPaddingLeft(), list.getPaddingTop(), list.getPaddingRight(),
+                        bottomPadding + bottomInset);
+                return WindowInsetsCompat.CONSUMED;
+            });
+        }
         vRecyclerView.setItemAnimator(new DefaultItemAnimator());
         mLayoutManager.setSmoothScrollbarEnabled(true);
         vRecyclerView.setLayoutManager(mLayoutManager);

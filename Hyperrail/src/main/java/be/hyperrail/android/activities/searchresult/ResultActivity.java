@@ -35,6 +35,7 @@ import androidx.annotation.StringRes;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.content.ContextCompat;
+import androidx.core.view.ViewCompat;
 
 import java.io.Serializable;
 import java.util.Locale;
@@ -78,7 +79,7 @@ public abstract class ResultActivity extends AppCompatActivity implements OnDate
 
         // Get the layout & set the root
         setContentView(getLayout());
-        ActivityInsets.apply(this);
+        ActivityInsets.apply(this, findViewById(R.id.text_system_status), findViewById(R.id.text_status_offline));
         vLayoutRoot = findViewById(R.id.activity);
 
         // Get and set the toolbar
@@ -275,10 +276,15 @@ public abstract class ResultActivity extends AppCompatActivity implements OnDate
         } else {
             findViewById(R.id.text_status_offline).setVisibility(View.VISIBLE);
         }
+        ViewCompat.requestApplyInsets(findViewById(android.R.id.content));
     }
 
     @Override
     public void onSystemHealthChanged(HealthState currentState) {
+        runOnUiThread(() -> showSystemHealth(currentState));
+    }
+
+    private void showSystemHealth(HealthState currentState) {
         TextView view = findViewById(R.id.text_system_status);
         if (currentState.isHealthy()) {
             view.setVisibility(View.GONE);
@@ -303,5 +309,6 @@ public abstract class ResultActivity extends AppCompatActivity implements OnDate
             }
             view.setVisibility(View.VISIBLE);
         }
+        ViewCompat.requestApplyInsets(findViewById(android.R.id.content));
     }
 }
