@@ -116,6 +116,10 @@
     <string name="station_details_not_available_title">Informations de la gare indisponibles</string>
     <string name="station_not_found">Gare non trouvée</string>
     <string name="widget_error_cant_load">Les données ne peuvent pas être chargées.\n Supprimez ce widget et réessayez.</string>
+    <string name="widget_loading">Chargement des départs…</string>
+    <string name="widget_load_failed">Impossible de charger les départs</string>
+    <string name="widget_no_departures">Aucun départ trouvé</string>
+    <string name="widget_refresh">Actualiser les départs</string>
 
     <string name="dialog_title_shortcut_name">Nom du raccourci</string>
     <string name="button_add">Ajouter</string>

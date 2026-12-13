@@ -242,10 +242,11 @@ public class IrailApi implements TransportDataSource {
         DateTimeFormatter dateformat = DateTimeFormat.forPattern("ddMMyy");
         DateTimeFormatter timeformat = DateTimeFormat.forPattern("HHmm");
 
+        DateTime belgianTime = request.getSearchTime().withZone(DateTimeZone.forID("Europe/Brussels"));
         String url = BASE_URL + "/liveboard/?format=json"
                 + "&id=" + request.getStation().getHafasId()
-                + "&date=" + dateformat.print(request.getSearchTime())
-                + "&time=" + timeformat.print(request.getSearchTime().withZone(DateTimeZone.forID("Europe/Brussels")))
+                + "&date=" + dateformat.print(belgianTime)
+                + "&time=" + timeformat.print(belgianTime)
                 + "&arrdep=" + ((request.getType() == LiveboardType.DEPARTURES) ? "dep" : "arr");
         log.info("Fetching liveboard from " + url);
 
@@ -256,13 +257,13 @@ public class IrailApi implements TransportDataSource {
                 try {
                     String body = response.body().string();
                     JSONObject json = new JSONObject(body);
-                    if (response.networkResponse().code() >= 400) {
-                        IrailHttpException irailHttpException = new IrailHttpException(response.networkResponse().code(), json);
+                    if (!response.isSuccessful()) {
+                        IrailHttpException irailHttpException = new IrailHttpException(response.code(), json);
                         onUiThread(context, () -> request.notifyErrorListeners(irailHttpException));
                         return;
                     }
                     result = parser.parseLiveboard(json, request.getSearchTime(), request.getType(), request.getTimeDefinition());
-                } catch (JSONException | StopLocationNotResolvedException e) {
+                } catch (IOException | JSONException | StopLocationNotResolvedException | IllegalArgumentException e) {
                     log.warning("Failed to parse liveboard: " + e.getMessage(), e);
                     onUiThread(context, () -> request.notifyErrorListeners(e));
                     return;

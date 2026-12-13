@@ -7,36 +7,58 @@
 
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/text_station"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="@dimen/listitem_content_height_double"
-        android:gravity="center_vertical"
-        android:paddingLeft="@dimen/activity_horizontal_margin"
-        android:paddingRight="@dimen/activity_horizontal_margin"
-        android:text="Gent-Sint-Pieters"
-        android:textSize="18sp"
-        android:theme="@style/HyperrailAccentSearchContainer"/>
+        android:orientation="horizontal"
+        android:theme="@style/HyperrailAccentSearchContainer">
 
-    <ListView
-        android:id="@android:id/list"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/backgroundMaterialLight"
-        />
+        <TextView
+            android:id="@+id/text_station"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:gravity="center_vertical"
+            android:maxLines="2"
+            android:paddingStart="@dimen/activity_horizontal_margin"
+            android:textSize="18sp"
+            tools:text="Gent-Sint-Pieters" />
 
-    <TextView
-        android:id="@+id/placeholder_no_data"
+        <ImageButton
+            android:id="@+id/widget_refresh"
+            android:layout_width="48dp"
+            android:layout_height="match_parent"
+            android:background="?android:attr/selectableItemBackground"
+            android:contentDescription="@string/widget_refresh"
+            android:src="@android:drawable/ic_popup_sync"
+            android:tint="@android:color/white" />
+    </LinearLayout>
+
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:gravity="center"
         android:background="@color/backgroundMaterialLight"
-        android:textColor="@color/colorTextDark"
-        android:text="Loading data..."
-        android:textSize="@dimen/listitem_content_primary_textsize" />
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ListView
+            android:id="@android:id/list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <TextView
+            android:id="@+id/placeholder_no_data"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="@string/widget_loading"
+            android:textColor="@color/colorTextDark"
+            android:textSize="@dimen/listitem_content_primary_textsize" />
+    </FrameLayout>
 
 </LinearLayout>

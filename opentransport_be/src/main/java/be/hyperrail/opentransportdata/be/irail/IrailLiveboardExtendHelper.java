@@ -147,10 +147,9 @@ public class IrailLiveboardExtendHelper implements TransportDataSuccessResponseL
         if (withNewStops.getStops().length > originalLiveboard.getStops().length) {
             mExtendRequest.notifySuccessListeners(withNewStops);
         } else {
-            // No results, search two hours further in case this day doesn't have results.
-            // Skip 2 hours at once, possible due to large API pages.
+            // Advance one hour so that short response windows cannot skip the first departures.
             attempt++;
-            lastSearchTime = lastSearchTime.plusHours(2);
+            lastSearchTime = lastSearchTime.plusHours(1);
 
             if (attempt < 12) {
                 makeLiveboardRequest(ResultExtensionType.APPEND);

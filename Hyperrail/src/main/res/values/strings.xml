@@ -136,6 +136,10 @@
     <string name="station_details_not_available_title">Station information not available</string>
     <string name="station_not_found">Station not found</string>
     <string name="widget_error_cant_load">Can\'t load data.\n Remove this widget and try again.</string>
+    <string name="widget_loading">Loading departures…</string>
+    <string name="widget_load_failed">Couldn’t load departures</string>
+    <string name="widget_no_departures">No departures found</string>
+    <string name="widget_refresh">Refresh departures</string>
 
     <string name="dialog_title_shortcut_name">Shortcut title</string>
     <string name="button_add">Add</string>
